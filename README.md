@@ -1,10 +1,26 @@
 # gsv-downloader
 
-从 PanoOne 提取的 Google Street View 全景下载脚本。根据 PanoID 获取全景元数据，并发下载瓦片，拼接成带 GPano 元数据的 JPEG。
+从 PanoOne 提取的 Google Street View 全景搜索和下载脚本。按经纬度搜索 PanoID，再下载瓦片并拼接成带 GPano 元数据的 JPEG。
 
-## 安装和运行
+需要 Python 3.10 或更新版本。以下命令在仓库根目录运行。
 
-需要 Python 3.10 或更新版本。在仓库根目录运行下面的命令。
+## 搜索 PanoID
+
+按中心点搜索时，`--point` 依次接收纬度和经度，`--radius` 的单位是米，默认 50 米。结果由近到远排列。
+
+```bash
+python3 search-panoids.py --point 37.8080 -122.4177 --radius 100 -o panoids.txt
+```
+
+也可以用 `--bbox WEST SOUTH EAST NORTH` 搜索经纬度边界框。向西和向南为负数。跨越 180° 经线时，西边界的经度大于东边界的经度。
+
+```bash
+python3 search-panoids.py --bbox -122.420 37.807 -122.416 37.810 -o panoids.txt
+```
+
+搜索脚本只使用 Python 标准库，通过 Google Maps 的街景覆盖瓦片查找当前公开街景。输出去重后每行一个 PanoID。省略 `-o` 时输出到终端。可以用 `--proxy-port 7897` 指定本地 HTTP 代理。
+
+## 下载全景
 
 ```bash
 python3 -m pip install -r requirements.txt
